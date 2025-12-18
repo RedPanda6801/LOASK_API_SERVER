@@ -1,8 +1,6 @@
 package com.scheduler.loask.Member;
 
-import com.scheduler.loask.Character.Characters;
 import com.scheduler.loask.Party.Parties;
-import com.scheduler.loask.User.Users;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -19,11 +17,21 @@ public class Members {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
+    @Column(name="USR_NAME")
+    String usrName;
+
+    @Column(name="CHR_NAME")
+    String chrName;
+
     @ManyToOne
     @JoinColumn(name="PARTY_PK")
     private Parties party;
 
-    @ManyToOne
-    @JoinColumn(name="CHARACTER_PK")
-    private Characters character;
+    // DTO -> Entity (연관된 파티 객체를 함께 받음)
+    public static Members toEntity(MemberDTO dto, Parties party) {
+        return Members.builder()
+            .chrName(dto.getChrName())
+            .party(party)
+            .build();
+    }
 }

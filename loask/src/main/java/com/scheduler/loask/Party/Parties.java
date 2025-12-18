@@ -40,4 +40,16 @@ public class Parties {
 
     @OneToMany(mappedBy="party", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private List<Members> members;
+
+    // DTO -> Entity
+    public static Parties toEntity(PartyDTO dto) {
+        return Parties.builder()
+            .raidTitle(dto.getRaidTitle())
+            .usrName(dto.getUsrName())
+            .chrName(dto.getChrName())
+            .level(dto.getLevel())
+            .endDate(dto.getEndDate())
+            .maxMember(dto.getMaxMember())
+            .build();
+    }
 }
